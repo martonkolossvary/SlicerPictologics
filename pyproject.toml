@@ -18,14 +18,14 @@ python = "~3.12"
 # Lint, type and unit-test tools. Exact pins stop a new tool release from failing CI
 # or blocking Pictologics adoption. Dependabot bumps them.
 [tool.poetry.group.dev.dependencies]
-coverage = "7.17.0"
+coverage = "7.17.5"
 mypy = "2.4.1"
-numpy = "2.5.4"
-packaging = "26.3"
+numpy = "2.5.5"
+packaging = "26.4"
 pytest = "9.2.0"
 pytest-cov = "7.1.0"
-PyYAML = "6.0.3"
-ruff = "0.17.3"
+PyYAML = "6.0.4"
+ruff = "0.17.6"
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "PictologicsCLI/Testing"]
