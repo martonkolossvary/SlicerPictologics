@@ -11,8 +11,12 @@ updates:
       prefix: "ci"
   # Only the developer tool pins in pyproject.toml and poetry.lock. The CMake of
   # packaging/requirements-tools.txt matches the Slicer 5.12.4 SDK build; keep it.
+  # The release workflow alone writes the two files that users install from.
   - package-ecosystem: "pip"
     directory: "/"
+    exclude-paths:
+      - "PictologicsSlicer/requirements-pictologics.txt"
+      - "PictologicsSlicer/constraints-pictologics.txt"
     ignore:
       - dependency-name: "cmake"
     schedule:
