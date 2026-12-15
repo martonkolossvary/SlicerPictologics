@@ -950,10 +950,13 @@ class PictologicsSlicerIntegrationTest(unittest.TestCase):
         started = time.monotonic()
         qt.QTimer.singleShot(200, lambda: fired.append(time.monotonic() - started))
         candidate = self.logic.privatePaths()["environments_root"] / "1.0.1-aaaaaaaa"
+        # The build servers have no screen. There, Qt 6 cannot open the progress window
+        # and stops Slicer, so this test replaces the window.
         with patch.object(self.logic, "dependencyProbePath", return_value=probe), patch.object(
             self.logic, "_launchPythonSlicer", wraps=self.logic._launchPythonSlicer
-        ) as launch:
+        ) as launch, patch.object(slicer.util, "createProgressDialog") as dialog:
             self.logic.probeDependencyEnvironment(candidate, "ok", warmup=True)
+            dialog.return_value.close.assert_called_once()
             self.assertEqual(len(fired), 1)
             self.assertLess(fired[0], 1.5)
             # The candidate compiles into its own cache, which the cleanup deletes with it.
